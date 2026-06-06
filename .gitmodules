@@ -1,9 +1,9 @@
 [submodule "external/GLAPD/GLAPD"]
 	path = external/GLAPD/GLAPD
-	url = https://github.com/thomasschaub/GLAPD.git
+	url = https://github.com/glapdx/GLAPD.git
 [submodule "external/bowtie/bowtie"]
 	path = external/bowtie/bowtie
-	url = https://github.com/thomasschaub/bowtie.git
+	url = https://github.com/glapdx/bowtie.git
 [submodule "external/zlib/zlib"]
 	path = external/zlib/zlib
 	url = https://github.com/madler/zlib.git
