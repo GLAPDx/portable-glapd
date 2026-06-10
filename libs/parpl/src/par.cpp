@@ -221,11 +221,10 @@ void App::loadTargetList() {
 }
 
 void App::loadBackgroundList() {
-    std::vector<std::string> special_names;
-
-    auto special_ids = m_cfg.special_file.empty()
+    std::vector<std::string> names; // dummy
+    m_backgroundGenomeNameToIndex = m_cfg.special_file.empty()
         ? std::unordered_map<std::string, unsigned>()
-        : loadGenomeIds(m_cfg.special_file, special_names);
+        : loadGenomeIds(m_cfg.special_file, names);
 }
 
 void App::alignPrimers() {
