@@ -11,6 +11,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include <zip.h>
@@ -158,16 +159,22 @@ Args parseArgs(int argc, char* argv[]) {
     return args;
 }
 
+// Returns the first word of the line (delimited by space, tab or line break)
+// "foo bar baz" -> "foo"
+static std::string_view getFirstWord(const std::string_view& line) {
+    size_t end = line.find_first_of(" \t\r\n");
+    if (end == std::string::npos)
+        return line;
+    return line.substr(0, end);
+}
+
 // Extract the sequence ID (first whitespace-delimited token after '>') from a
 // FASTA header line.
+// ">foo bar baz" -> "foo"
 static std::string parseFastaHeaderName(const std::string& headerLine) {
     // Strip leading '>'
     assert(headerLine[0] == '>');
-    size_t start = 1;
-    size_t end = headerLine.find_first_of(" \t\r\n", start);
-    if (end == std::string::npos)
-        end = headerLine.size();
-    return headerLine.substr(start, end - start);
+    return std::string(getFirstWord(headerLine.substr(1)));
 }
 
 // Split target FASTA into a single-record ref.fa (matching refName, or the
@@ -209,9 +216,10 @@ static std::string splitTargetFasta(const std::string& targetPath,
     if (refName.empty()) {
         resolvedRefName = parseFastaHeaderName(records[0].first);
     } else {
+        const std::string_view refID = getFirstWord(refName);
         bool found = false;
         for (size_t i = 0; i < records.size(); i++) {
-            if (parseFastaHeaderName(records[i].first) == refName) {
+            if (parseFastaHeaderName(records[i].first) == refID) {
                 refIndex = i;
                 found = true;
                 break;
